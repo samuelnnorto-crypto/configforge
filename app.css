@@ -1,0 +1,149 @@
+body {
+  --fg: #24261f;
+  --bg: #faf9f5;
+  --line: #d9d8cf;
+  --muted: #65665d;
+  --card: #fffefa;
+  --accent: #272922;
+  --contrast: #fffefa;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1.9fr 1fr;
+  align-items: center;
+  gap: 4vw;
+}
+.stage {
+  background: #e9e7df;
+  padding: 22px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 22px;
+}
+.stage small {
+  display: block;
+  text-align: center;
+  margin-top: 9px;
+}
+canvas {
+  cursor: grab;
+  width: 100%;
+  aspect-ratio: 9/7;
+}
+canvas:active {
+  cursor: grabbing;
+}
+.stage button {
+  background: transparent;
+  border: 1px solid #aaa99f;
+}
+.stage button:hover {
+  background: #fff8;
+}
+.ctrls {
+  justify-content: space-around;
+}
+.stage input {
+  width: 96px;
+}
+.config {
+  padding: 14px 0;
+}
+.config > .tag {
+  color: #945223;
+}
+.config h1 {
+  font:
+    clamp(46px, 5vw, 72px) / 1.1 Georgia,
+    serif;
+  letter-spacing: -3px;
+  margin: 8px 0;
+}
+.config .row {
+  gap: 8px;
+}
+.group {
+  border-top: 1px solid var(--line);
+  padding: 18px 0;
+}
+.group:first-child {
+  margin-top: 26px;
+}
+.group .row {
+  margin-top: 11px;
+}
+.group .swatch {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 3px solid var(--bg);
+  outline: 1px solid #aaa7;
+}
+.swatch[aria-pressed="true"] {
+  outline: 2px solid #252822;
+}
+.total {
+  margin: 19px 0 9px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+#price {
+  font-size: 31px;
+}
+#qty {
+  min-width: 25px;
+  text-align: center;
+}
+#image {
+  width: 100%;
+  background: transparent;
+}
+.primary {
+  padding: 14px 24px;
+}
+#summary .bar {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+dialog p {
+  margin: 18px 0;
+}
+@media (max-width: 930px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .stage {
+    padding: 15px;
+  }
+  canvas {
+    max-height: 50vh;
+    object-fit: contain;
+  }
+  .stage .tag {
+    font-size: 10px;
+  }
+  .config {
+    max-width: 620px;
+    width: 100%;
+    margin: auto;
+  }
+}
+@media print {
+  body > *:not(dialog),
+  button {
+    display: none !important;
+  }
+  dialog {
+    position: static;
+    width: 100%;
+    max-height: none;
+  }
+}
+
+@media (max-width: 510px) {
+  header .tag {
+    display: none;
+  }
+}

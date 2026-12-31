@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      ConfigForge · Configure a 3D speaker and export an itemized quote.
+    </title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img class="logo" src="mark.svg" alt="" />ConfigForge
+      </div>
+      <span class="tag">Atelier &nbsp; / &nbsp; 01</span
+      ><button id="reset">Reset build</button>
+    </header>
+    <main class="wrap">
+      <div class="grid">
+        <section class="stage panel">
+          <div class="bar">
+            <span class="tag">FIELD AUDIO &nbsp; / &nbsp; S–01</span
+            ><small id="sku"></small>
+          </div>
+          <canvas
+            width="1350"
+            height="1050"
+            aria-label="Speaker preview. Drag or use arrow keys to rotate."
+            tabindex="0"
+          ></canvas>
+          <div class="bar ctrls">
+            <div class="row">
+              <button id="front">Front</button><button id="angle">¾ view</button
+              ><button id="back">Rear</button>
+            </div>
+            <label class="row"
+              >Zoom
+              <input type="range" min="70" max="140" value="100" id="zoom"
+            /></label>
+          </div>
+          <small>Drag to rotate · Arrow keys also work</small>
+        </section>
+        <section class="config">
+          <div class="tag">Design your speaker</div>
+          <h1>Studio One</h1>
+          <p class="muted">
+            Compact wireless speaker &nbsp; · &nbsp; Concept series
+          </p>
+          <div id="opts"></div>
+          <div class="bar">
+            <b>Quantity</b>
+            <div class="row">
+              <button id="minus" aria-label="Remove one">−</button
+              ><span id="qty"></span
+              ><button id="plus" aria-label="Add one">+</button>
+            </div>
+          </div>
+          <div class="bar total">
+            <div>
+              <small>Estimate · USD</small>
+              <h2 id="price" aria-live="polite"></h2>
+            </div>
+            <button class="primary" id="quote">Review quote ↗</button>
+          </div>
+          <button id="image">↓ Save product image</button>
+        </section>
+      </div>
+      <dialog>
+        <div class="bar">
+          <h2>Build summary</h2>
+          <button id="close">Close</button>
+        </div>
+        <div id="summary"></div>
+        <p class="muted">
+          Illustrative USD pricing. Shipping and tax excluded. No purchase is
+          made.
+        </p>
+        <div class="row">
+          <button id="json" class="primary">↓ Quote JSON</button
+          ><button id="print">Print / PDF</button>
+        </div>
+      </dialog>
+      <footer class="bar">
+        <span>Local portfolio demo · No uploads to a server</span
+        ><a href="https://github.com/samuelnnorto-crypto/configforge"
+          >Source &amp; guide / 中文说明 ↗</a
+        >
+      </footer>
+    </main>
+    <div role="status" id="notice"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
